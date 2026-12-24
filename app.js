@@ -625,3 +625,21 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* Cabecera compacta al bajar: achica topbar y deja fijas las pestañas de etapas.
+   Solo toca clases CSS; no altera la simulación. */
+(() => {
+  const topbar = document.querySelector('.topbar');
+  const rail = document.querySelector('.rail');
+  if (!topbar) return;
+  const sync = () => {
+    const compact = window.scrollY > 40;
+    topbar.classList.toggle('compact', compact);
+    document.body.classList.toggle('scrolled', compact);
+    if (rail) rail.style.top = topbar.offsetHeight + 'px';
+    document.documentElement.style.setProperty('--topbar-h', topbar.offsetHeight + 'px');
+  };
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();

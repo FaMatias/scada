@@ -55,14 +55,15 @@
       <svg viewBox="0 0 32 32" width="22" height="22"><path d="M4 24 L12 8 L20 20 L28 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div class="brand-text">
-      <strong>Water Treatment</strong>
-      <span>SCADA · HMI v5.0</span>
+      <strong>Tratamiento de Agua</strong>
+      <span>SCADA · HMI v5.0 · simulación</span>
     </div>
   </div>
 
   <nav class="topbar-meta" aria-label="Estado del sistema">
-    <div class="meta-pill"><span class="dot dot-ok"></span><span>Planta · EN LÍNEA</span></div>
-    <div class="meta-pill"><span>KPI · <strong id="kpiVal">--%</strong></span></div>
+    <a class="meta-pill home-pill" href="https://famatias.github.io/">⌂ Inicio</a>
+    <div class="meta-pill" title="Demo: no hay una planta real conectada"><span class="dot dot-ok"></span><span>Simulación en curso</span></div>
+    <div class="meta-pill kpi-pill" title="KPI: indicador clave de desempeño. Acá resume, en un solo porcentaje simulado, qué tan bien viene rindiendo la planta."><span><abbr title="Indicador clave de desempeño">KPI</abbr> · <strong id="kpiVal">--%</strong></span><span class="kpi-hint">indicador clave de desempeño</span></div>
     <div class="meta-pill"><span>Modo · <strong>AUTO</strong></span></div>
     <div class="meta-pill"><span>Op. <strong>F. TOSO</strong></span></div>
     <div class="meta-pill clock"><span id="clock">--:--:--</span></div>
@@ -81,6 +82,7 @@
   <a href="#sec-out"      class="rail-node"><span class="rn-i">8</span><span class="rn-l">Salida Red</span></a>
   <a href="#sec-sludge"   class="rail-node rail-alt"><span class="rn-i">9</span><span class="rn-l">Lodos</span></a>
 </nav>
+<p class="kpi-note-bar"><strong>KPI</strong> = indicador clave de desempeño: un número que resume cómo viene rindiendo la planta. En esta demo todos los valores son simulados.</p>
 
 <!-- ===== MAIN ===== -->
 <main role="main" class="stage">
@@ -96,7 +98,7 @@
       </article>
 
       <article class="card card--chart" style="grid-column:span 4">
-        <header class="card-head"><div><h2>pH agua cruda <i class="info" data-info="ph"></i></h2><p class="sub">AIT-102</p></div><span class="tag">live</span></header>
+        <header class="card-head"><div><h2>pH agua cruda <i class="info" data-info="ph"></i></h2><p class="sub">AIT-102</p></div><span class="tag">en vivo (simulado)</span></header>
         <canvas class="chart" data-chart="phRaw"></canvas>
         <footer class="card-foot"><span class="kv">pH <strong data-val="phRaw">--</strong></span><span class="kv">Temp <strong data-val="tempRaw">--</strong> °C</span></footer>
       </article>
@@ -245,13 +247,13 @@
       </article>
 
       <article class="card card--chart" style="grid-column:span 4">
-        <header class="card-head"><div><h2>Turbidez filtrada <i class="info" data-info="turbFilt"></i></h2><p class="sub">AIT-501 · NTU</p></div><span class="tag">live</span></header>
+        <header class="card-head"><div><h2>Turbidez filtrada <i class="info" data-info="turbFilt"></i></h2><p class="sub">AIT-501 · NTU</p></div><span class="tag">en vivo (simulado)</span></header>
         <canvas class="chart" data-chart="turbFilt"></canvas>
         <footer class="card-foot"><span class="kv">Actual <strong data-val="turbFilt">--</strong> NTU</span><span class="kv">Límite <strong>1.0</strong> NTU</span></footer>
       </article>
 
       <article class="card card--mini" style="grid-column:span 3">
-        <header class="card-head"><div><h2>Agua lavado <i class="info" data-info="bw"></i></h2><p class="sub">Backwash acum.</p></div></header>
+        <header class="card-head"><div><h2>Agua lavado <i class="info" data-info="bw"></i></h2><p class="sub">Contralavado acum.</p></div></header>
         <div class="mini-num"><span data-val="bwVol">--</span><small>m³ / día</small></div>
       </article>
     </div>
@@ -373,7 +375,7 @@
       </article>
 
       <article class="card card--chart" style="grid-column:span 4">
-        <header class="card-head"><div><h2>Sequedad torta <i class="info" data-info="sequedad"></i></h2><p class="sub">Salida deshidratación</p></div><span class="tag">live</span></header>
+        <header class="card-head"><div><h2>Sequedad torta <i class="info" data-info="sequedad"></i></h2><p class="sub">Salida deshidratación</p></div><span class="tag">en vivo (simulado)</span></header>
         <canvas class="chart" data-chart="cake"></canvas>
         <footer class="card-foot"><span class="kv">Actual <strong data-val="cake">--</strong>%</span><span class="kv">Objetivo &gt; 22%</span></footer>
       </article>
@@ -425,12 +427,12 @@
   <!-- ============ LATERAL: equipos + dosificación + alarmas ============ -->
   <section class="lower" aria-label="Equipos y eventos">
     <div class="card card--pumps">
-      <header class="card-head"><div><h2>Bombas / Equipos <i class="info" data-info="bombas"></i></h2><p class="sub">MEC·04</p></div></header>
+      <header class="card-head"><div><h2>Bombas / Equipos <i class="info" data-info="bombas"></i></h2><p class="sub">Equipos mecánicos</p></div></header>
       <div class="pump-grid" id="pumpGrid"></div>
     </div>
 
     <div class="card card--dose">
-      <header class="card-head"><div><h2>Dosificación química <i class="info" data-info="dosif"></i></h2><p class="sub">CHEM resumen</p></div></header>
+      <header class="card-head"><div><h2>Dosificación química <i class="info" data-info="dosif"></i></h2><p class="sub">Resumen químico</p></div></header>
       <ul class="dose-list">
         <li><span class="sw sw-pac"></span><div><p class="dn">Coagulante</p><p class="dv"><strong data-val="coagDose">--</strong> <span>mg/L · </span><strong data-val="coagLph">--</strong> <span>L/h</span></p></div></li>
         <li><span class="sw sw-floc"></span><div><p class="dn">Floculante</p><p class="dv"><strong data-val="flocDose">--</strong> <span>mg/L · </span><strong data-val="flocLph">--</strong> <span>L/h</span></p></div></li>
